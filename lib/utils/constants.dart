@@ -6,11 +6,11 @@ class AppConstants {
   // Transfer Limits
   static const double minTransferAmount = 10000.0;
   static const double maxTransferAmount = 50000000.0;
-  static const double otpThreshold = 10000000.0; // Rp10 juta
+  static const double otpThreshold = 10000000.0;
   
   // OTP
   static const int otpLength = 6;
-  static const int otpTimeout = 180; // 3 minutes in seconds
+  static const int otpTimeout = 180;
   
   // Schedule Frequencies
   static const List<String> frequencies = [
@@ -45,4 +45,22 @@ class AppConstants {
   static const String dateFormat = 'dd/MM/yyyy';
   static const String timeFormat = 'HH:mm';
   static const String dateTimeFormat = 'dd/MM/yyyy HH:mm';
+}
+
+// Spacing System
+class Spacing {
+  static const double xs = 4.0;
+  static const double sm = 8.0;
+  static const double md = 16.0;
+  static const double lg = 24.0;
+  static const double xl = 32.0;
+  static const double xxl = 48.0;
+}
+
+// Border Radius System
+class AppRadius {
+  static const double sm = 8.0;
+  static const double md = 12.0;
+  static const double lg = 16.0;
+  static const double xl = 24.0;
 }

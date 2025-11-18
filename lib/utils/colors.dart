@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Primary OCTO Mobile Colors
-  static const Color primary = Color(0xFFB71C1C); // Dark Red
+  static const Color primary = Color(0xFFB71C1C);
   static const Color primaryLight = Color(0xFFE53935);
   static const Color primaryDark = Color(0xFF8B0000);
   
@@ -29,4 +29,29 @@ class AppColors {
   // Input Field
   static const Color inputBackground = Color(0xFFF5F5F5);
   static const Color inputBorder = Color(0xFFE0E0E0);
+  
+  // Soft Shadows
+  static List<BoxShadow> get softShadow => [
+    BoxShadow(
+      color: Colors.black.withOpacity(0.04),
+      blurRadius: 8,
+      offset: const Offset(0, 2),
+    ),
+  ];
+  
+  static List<BoxShadow> get cardShadow => [
+    BoxShadow(
+      color: Colors.black.withOpacity(0.06),
+      blurRadius: 12,
+      offset: const Offset(0, 4),
+    ),
+  ];
+  
+  static List<BoxShadow> get elevatedShadow => [
+    BoxShadow(
+      color: Colors.black.withOpacity(0.1),
+      blurRadius: 20,
+      offset: const Offset(0, 8),
+    ),
+  ];
 }

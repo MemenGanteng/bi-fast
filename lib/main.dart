@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'screens/home_screen.dart';
 import 'utils/colors.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Set status bar color
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -18,7 +18,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +28,13 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: AppColors.primary,
         scaffoldBackgroundColor: AppColors.background,
-        fontFamily: 'Inter',
-        appBarTheme: const AppBarTheme(
+        textTheme: GoogleFonts.interTextTheme(),
+        appBarTheme: AppBarTheme(
           backgroundColor: AppColors.primary,
           elevation: 0,
           centerTitle: true,
-          iconTheme: IconThemeData(color: AppColors.textWhite),
-          titleTextStyle: TextStyle(
+          iconTheme: const IconThemeData(color: AppColors.textWhite),
+          titleTextStyle: GoogleFonts.inter(
             color: AppColors.textWhite,
             fontSize: 18,
             fontWeight: FontWeight.w600,

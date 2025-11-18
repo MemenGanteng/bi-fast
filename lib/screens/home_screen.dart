@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import '../utils/colors.dart';
+import '../utils/constants.dart';
 import '../widgets/transaction_card.dart';
 import 'transfer_type_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +30,22 @@ class HomeScreen extends StatelessWidget {
             // Header Card with Balance
             Container(
               width: double.infinity,
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.primary,
+                    AppColors.primary.withOpacity(0.85),
+                  ],
+                ),
+                borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(24),
                   bottomRight: Radius.circular(24),
                 ),
+                boxShadow: AppColors.elevatedShadow,
               ),
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.all(Spacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -48,12 +57,12 @@ class HomeScreen extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: Spacing.md),
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(Spacing.md),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +74,7 @@ class HomeScreen extends StatelessWidget {
                             fontSize: 12,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: Spacing.xs),
                         const Text(
                           'OCTO Pay (••••3433)',
                           style: TextStyle(
@@ -74,7 +83,7 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: Spacing.sm),
                         Row(
                           children: [
                             const Icon(
@@ -82,7 +91,7 @@ class HomeScreen extends StatelessWidget {
                               color: AppColors.textWhite,
                               size: 16,
                             ),
-                            const SizedBox(width: 4),
+                            SizedBox(width: Spacing.xs),
                             const Text(
                               'IDR •••',
                               style: TextStyle(
@@ -96,8 +105,8 @@ class HomeScreen extends StatelessWidget {
                               onPressed: () {},
                               style: TextButton.styleFrom(
                                 backgroundColor: Colors.white.withOpacity(0.2),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: Spacing.md,
                                   vertical: 6,
                                 ),
                               ),
@@ -118,11 +127,11 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             
-            const SizedBox(height: 24),
+            SizedBox(height: Spacing.lg),
             
             // Transaction Menu
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: Spacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -134,15 +143,16 @@ class HomeScreen extends StatelessWidget {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: Spacing.md),
                   
-                  // Quick Actions Grid
+                  // Quick Actions Grid - IMPROVED!
                   GridView.count(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     crossAxisCount: 4,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 16,
+                    mainAxisSpacing: Spacing.md,
+                    crossAxisSpacing: Spacing.sm,
+                    childAspectRatio: 0.85, // ← FIX: Adjust ratio
                     children: [
                       _buildQuickAction(
                         context,
@@ -160,13 +170,13 @@ class HomeScreen extends StatelessWidget {
                       _buildQuickAction(
                         context,
                         icon: Icons.receipt_long,
-                        label: 'Tagihan & Isi Ulang',
+                        label: 'Tagihan',
                         onTap: () {},
                       ),
                       _buildQuickAction(
                         context,
                         icon: Icons.swap_horiz,
-                        label: 'Transaksi Terjadwal',
+                        label: 'Terjadwal',
                         onTap: () {},
                       ),
                       _buildQuickAction(
@@ -178,7 +188,7 @@ class HomeScreen extends StatelessWidget {
                       _buildQuickAction(
                         context,
                         icon: Icons.history,
-                        label: 'Transaksi Terakhir',
+                        label: 'Terakhir',
                         onTap: () {},
                       ),
                       _buildQuickAction(
@@ -190,7 +200,7 @@ class HomeScreen extends StatelessWidget {
                       _buildQuickAction(
                         context,
                         icon: Icons.redeem,
-                        label: 'Ringkasan Cicilan',
+                        label: 'Cicilan',
                         onTap: () {},
                       ),
                       _buildQuickAction(
@@ -209,24 +219,30 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   
-                  const SizedBox(height: 24),
+                  SizedBox(height: Spacing.lg),
                   
-                  // Featured Card
-                  TransactionCard(
-                    icon: Icons.schedule,
-                    title: 'Transfer Terjadwal BI-FAST',
-                    subtitle: 'Atur transfer otomatis sesuai kebutuhan',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const TransferTypeScreen(),
-                        ),
-                      );
-                    },
+                  // Featured Card - IMPROVED!
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      boxShadow: AppColors.cardShadow,
+                    ),
+                    child: TransactionCard(
+                      icon: Icons.schedule,
+                      title: 'Transfer Terjadwal BI-FAST',
+                      subtitle: 'Atur transfer otomatis sesuai kebutuhan',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const TransferTypeScreen(),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                   
-                  const SizedBox(height: 16),
+                  SizedBox(height: Spacing.lg),
                   
                   const Text(
                     'Berita & Promosi',
@@ -236,15 +252,23 @@ class HomeScreen extends StatelessWidget {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: Spacing.md),
                   
-                  // Promo Banner
+                  // Promo Banner - IMPROVED!
                   Container(
                     height: 150,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(12),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          AppColors.primary.withOpacity(0.1),
+                          AppColors.primary.withOpacity(0.05),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
                       border: Border.all(color: AppColors.border),
+                      boxShadow: AppColors.softShadow,
                     ),
                     child: const Center(
                       child: Text(
@@ -256,7 +280,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   
-                  const SizedBox(height: 24),
+                  SizedBox(height: Spacing.lg),
                 ],
               ),
             ),
@@ -274,30 +298,33 @@ class HomeScreen extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min, // ← FIX: Prevent overflow
         children: [
           Container(
-            width: 56,
-            height: 56,
+            width: 52, // ← FIX: Smaller size
+            height: 52,
             decoration: BoxDecoration(
               color: AppColors.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              boxShadow: AppColors.softShadow,
             ),
             child: Icon(
               icon,
               color: AppColors.primary,
-              size: 28,
+              size: 24, // ← FIX: Smaller icon
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: Spacing.sm),
           Text(
             label,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 10, // ← FIX: Smaller font
               color: AppColors.textPrimary,
+              fontWeight: FontWeight.w500,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
